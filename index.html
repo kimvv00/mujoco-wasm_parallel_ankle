@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MuJoCo WASM Local Viewer</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="topbar">
+        <div>
+          <strong>MuJoCo WASM</strong>
+          <span id="status">Loading…</span>
+        </div>
+        <div id="controls">
+          <button id="btnLoad" title="Load a MuJoCo MJCF XML from your computer">Load XML</button>
+          <button id="btnZero" title="Set all actuator controls (ctrl) to zero">Zero ctrls</button>
+          <label style="margin-left:10px; font-size:12px; color:#9fb3c8;">Speed
+            <select id="simSpeed" title="Simulation speed" style="margin-left:6px;">
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+              <option value="5">5×</option>
+            </select>
+          </label>
+          <button id="btnPlay">Play</button>
+          <button id="btnPause">Pause</button>
+          <button id="btnStep">Step</button>
+          <button id="btnReset">Reset</button>
+        </div>
+      </div>
+
+      <div id="main">
+        <div id="viewer">
+          <canvas id="canvas"></canvas>
+          <div id="jointLog"></div>
+          <div id="dropzone">
+            <div>
+              <div><strong>Drop a MuJoCo XML (MJCF) file here</strong></div>
+              <div class="sub">or click to choose a file</div>
+              <input id="fileInput" type="file" accept=".xml,.mjcf,.txt" />
+            </div>
+          </div>
+        </div>
+
+        <div id="sidebar">
+          <div class="panel">
+            <div class="panelTitle">Actuator controls</div>
+            <div class="panelBody">
+              <div id="actGroups" class="groupBar" style="display:none"></div>
+              <div id="actGroupLabel" class="hint" style="margin:-4px 0 10px 0; display:none"></div>
+              <div id="actuators">
+                <div class="hint">Load a model with actuators to see sliders.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panelTitle">Kinematics export</div>
+            <div class="panelBody">
+              <div class="hint" style="margin-bottom:8px;">Generate a Python snippet that uses MuJoCo to solve passive joint angles via constraint projection (mj_forward).</div>
+              <div id="kinGroupBar" class="groupBar" style="display:none"></div>
+              <div id="kinGroupLabel" class="hint" style="margin:-4px 0 10px 0; display:none"></div>
+              <div id="kinActList" style="display:flex; flex-direction:column; gap:8px; margin:8px 0;"></div>
+              <button id="btnExportPy" style="width:100%;">Export Python</button>
+              <div id="kinHint" class="hint" style="margin-top:8px;"></div>
+
+              <hr style="border:0; border-top:1px solid #1f2a37; margin:12px 0;"/>
+              <div class="hint" style="margin-bottom:8px;">
+                Grid scan uses the per-actuator resolution boxes above (rightmost column). It exports a Python script that reuses the solve function.
+              </div>
+              <button id="btnScanROM" style="width:100%;">Export ROM grid scan (Python)</button>
+              <div id="romStatus" class="hint" style="margin-top:8px;"></div>
+              <button id="btnDownloadROM" style="width:100%; margin-top:8px; display:none;">Download last mapping (JSON)</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panelTitle">Notes</div>
+            <div class="panelBody">
+              <ul>
+                <li>This is a minimal viewer: renders basic geom types (box/sphere/capsule/cylinder).</li>
+                <li>If your XML references external meshes/textures, we’ll need to add an asset uploader/zip loader.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
